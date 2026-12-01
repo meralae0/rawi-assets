@@ -1,0 +1,511 @@
+1
+00:00:00,000 --> 00:00:05,954
+In a quiet control room, a man pressed a small button… a button
+
+2
+00:00:05,954 --> 00:00:08,600
+designed to stop everything.
+
+3
+00:00:08,700 --> 00:00:14,451
+Just 4 seconds later… reactor number 4 at the Chernobyl plant
+
+4
+00:00:14,451 --> 00:00:15,300
+exploded.
+
+5
+00:00:15,400 --> 00:00:20,863
+That night was not a night of an accident. It was a night of a test… a
+
+6
+00:00:20,863 --> 00:00:21,800
+safety test.
+
+7
+00:00:21,900 --> 00:00:26,352
+So how did a test meant to protect the reactor… become the worst
+
+8
+00:00:26,352 --> 00:00:28,300
+nuclear disaster in history?
+
+9
+00:00:28,400 --> 00:00:33,937
+And who was really responsible: the men in the room… or a machine
+
+10
+00:00:33,937 --> 00:00:35,300
+hiding a secret?
+
+11
+00:00:35,400 --> 00:00:39,500
+This is the file of the night that changed the world… on Rawi Zone.
+
+12
+00:00:39,600 --> 00:00:43,797
+Rawi Zone's reach is being restricted… help us: subscribe and share
+
+13
+00:00:43,797 --> 00:00:48,182
+the video, so we can keep sharing accurate news and analysis… the link
+
+14
+00:00:48,182 --> 00:00:49,560
+is in the description.
+
+15
+00:00:49,660 --> 00:00:55,840
+We are in Soviet Ukraine, about 100 kilometres north of Kyiv.
+
+16
+00:00:55,940 --> 00:01:00,511
+Here stands the Chernobyl plant, the pride of Soviet energy: 4
+
+17
+00:01:00,511 --> 00:01:03,460
+reactors, and 2 more under construction.
+
+18
+00:01:03,560 --> 00:01:09,077
+Next to it, a young town called Pripyat, built for the plant's workers
+
+19
+00:01:09,077 --> 00:01:12,860
+and their families… home to about 50,000 people.
+
+20
+00:01:12,960 --> 00:01:18,637
+The plant's reactors are a Soviet model called RBMK… powerful and
+
+21
+00:01:18,637 --> 00:01:24,140
+cheap… but with flaws most of its operators did not know about.
+
+22
+00:01:24,240 --> 00:01:29,253
+The problem the engineers wanted to solve was simple: what happens if
+
+23
+00:01:29,253 --> 00:01:31,360
+the plant itself loses power?
+
+24
+00:01:31,460 --> 00:01:37,650
+The cooling pumps need electricity… and the backup generators need
+
+25
+00:01:37,650 --> 00:01:40,370
+about a full minute to start.
+
+26
+00:01:40,470 --> 00:01:46,770
+A minute without cooling… is a very long time for a nuclear reactor.
+
+27
+00:01:46,870 --> 00:01:52,598
+The idea: let the turbine keep spinning on its momentum, producing
+
+28
+00:01:52,598 --> 00:01:56,070
+enough electricity to cover that minute.
+
+29
+00:01:56,170 --> 00:02:02,274
+The test had been run more than once before… and had failed. This time
+
+30
+00:02:02,274 --> 00:02:06,460
+it had to be done, before scheduled maintenance.
+
+31
+00:02:06,560 --> 00:02:10,262
+On the morning of April 25, the crew began lowering the reactor's
+
+32
+00:02:10,262 --> 00:02:11,970
+power to prepare for the test.
+
+33
+00:02:12,070 --> 00:02:16,891
+But in the afternoon, a request came from the Kyiv grid dispatcher:
+
+34
+00:02:16,891 --> 00:02:19,770
+the city needs power… postpone the test.
+
+35
+00:02:19,870 --> 00:02:24,860
+So the reactor kept running at half power… for about 10 hours.
+
+36
+00:02:24,960 --> 00:02:29,840
+And during that wait, the most important thing changed: the crew.
+
+37
+00:02:29,940 --> 00:02:34,262
+The day shift that had prepared for the test left… and the night shift
+
+38
+00:02:34,262 --> 00:02:36,300
+arrived, not expecting to run it.
+
+39
+00:02:36,400 --> 00:02:41,050
+Leading the shift: Aleksandr Akimov, shift supervisor.
+
+40
+00:02:41,150 --> 00:02:46,915
+At the reactor control panel: Leonid Toptunov… a 25-year-old engineer,
+
+41
+00:02:46,915 --> 00:02:49,880
+with little experience in that post.
+
+42
+00:02:49,980 --> 00:02:55,239
+And above them, the man overseeing the test: Anatoly Dyatlov, deputy
+
+43
+00:02:55,239 --> 00:02:58,410
+chief engineer… known for his strictness.
+
+44
+00:02:58,510 --> 00:03:02,820
+And the pressure was clear: the test had to be done tonight.
+
+45
+00:03:02,920 --> 00:03:07,439
+Shortly after midnight, while Toptunov was lowering the power…
+
+46
+00:03:07,439 --> 00:03:09,990
+something not in the plan happened.
+
+47
+00:03:10,090 --> 00:03:13,260
+The reactor's power suddenly collapsed to almost zero.
+
+48
+00:03:13,360 --> 00:03:18,204
+The reactor was now "poisoned", as engineers say: a gas called xenon
+
+49
+00:03:18,204 --> 00:03:22,050
+had built up in the core and was choking the reaction.
+
+50
+00:03:22,150 --> 00:03:26,892
+The rules in such a case are clear: shut the reactor down… and wait a
+
+51
+00:03:26,892 --> 00:03:28,060
+full day or more.
+
+52
+00:03:28,160 --> 00:03:32,760
+But instead, the crew decided to raise the power again.
+
+53
+00:03:32,860 --> 00:03:39,315
+Who gave the order? Accounts differ: workers said it was Dyatlov…
+
+54
+00:03:39,315 --> 00:03:45,771
+Dyatlov, by his own account, said he was not in the room when the
+
+55
+00:03:45,771 --> 00:03:47,360
+power collapsed.
+
+56
+00:03:47,460 --> 00:03:54,734
+To raise the power, they pulled the control rods out of the core… one
+
+57
+00:03:54,734 --> 00:03:56,210
+after another.
+
+58
+00:03:56,310 --> 00:04:02,944
+By 1 a.m., power had reached only about 200 megawatts… far less than
+
+59
+00:04:02,944 --> 00:04:04,700
+the test required.
+
+60
+00:04:04,800 --> 00:04:11,108
+And in the core, only a very small number of rods remained… far fewer
+
+61
+00:04:11,108 --> 00:04:13,210
+than the rules allowed.
+
+62
+00:04:13,310 --> 00:04:19,990
+1:23 and 4 seconds. The test begins.
+
+63
+00:04:20,090 --> 00:04:24,491
+Steam to the turbine is shut off… and the cooling pumps start slowing
+
+64
+00:04:24,491 --> 00:04:24,810
+down.
+
+65
+00:04:24,910 --> 00:04:31,962
+The water cooling the core flows more slowly… heats up more… and turns
+
+66
+00:04:31,962 --> 00:04:33,070
+into steam.
+
+67
+00:04:33,170 --> 00:04:42,707
+Here the reactor's first secret appears: in the RBMK, the more steam…
+
+68
+00:04:42,707 --> 00:04:44,780
+the more power.
+
+69
+00:04:44,880 --> 00:04:52,920
+More power means more heat… more heat means more steam. A loop that
+
+70
+00:04:52,920 --> 00:04:54,480
+feeds itself.
+
+71
+00:04:54,580 --> 00:04:59,900
+For 36 seconds, everything looked normal on the screens.
+
+72
+00:05:00,000 --> 00:05:09,720
+Then, at 1:23 and 40 seconds… the button is pressed: AZ-5.
+
+73
+00:05:09,820 --> 00:05:14,857
+The emergency shutdown button. All rods go down together to stop the
+
+74
+00:05:14,857 --> 00:05:15,450
+reactor.
+
+75
+00:05:15,550 --> 00:05:20,475
+Why was it pressed? To this day no one knows for sure: an alarm? Or
+
+76
+00:05:20,475 --> 00:05:23,930
+just a routine shutdown at the end of the test?
+
+77
+00:05:24,030 --> 00:05:28,270
+But the most dangerous part is what happened next… and here is the
+
+78
+00:05:28,270 --> 00:05:29,170
+second secret.
+
+79
+00:05:29,270 --> 00:05:33,825
+At the tips of these rods are pieces of graphite. As they go down,
+
+80
+00:05:33,825 --> 00:05:38,656
+they push water out of the channels… so power rises for a few moments,
+
+81
+00:05:38,656 --> 00:05:39,760
+before it falls.
+
+82
+00:05:39,860 --> 00:05:46,396
+In a calm reactor, those moments mean nothing. But in a reactor on the
+
+83
+00:05:46,396 --> 00:05:48,730
+edge… they are the spark.
+
+84
+00:05:48,830 --> 00:05:53,372
+The rods jam halfway down. And power jumps to dozens of times its
+
+85
+00:05:53,372 --> 00:05:54,560
+level in seconds.
+
+86
+00:05:54,660 --> 00:06:03,299
+And at 1:23 and 44 seconds… an explosion, then a second explosion
+
+87
+00:06:03,299 --> 00:06:05,160
+moments later.
+
+88
+00:06:05,260 --> 00:06:11,464
+The reactor lid, weighing more than 1,000 tonnes, is thrown into the
+
+89
+00:06:11,464 --> 00:06:14,840
+air… and the core is open to the sky.
+
+90
+00:06:14,940 --> 00:06:21,120
+In the control room, everything shook… and the lights went out.
+
+91
+00:06:21,220 --> 00:06:26,116
+Akimov and Dyatlov thought a water tank had exploded… and that the
+
+92
+00:06:26,116 --> 00:06:27,970
+reactor was still intact.
+
+93
+00:06:28,070 --> 00:06:31,994
+So workers were sent to pump water into a core… that no longer
+
+94
+00:06:31,994 --> 00:06:32,500
+existed.
+
+95
+00:06:32,600 --> 00:06:37,869
+Outside, firefighters climbed the roof with no radiation protection…
+
+96
+00:06:37,869 --> 00:06:41,820
+many did not know they were facing an open reactor.
+
+97
+00:06:41,920 --> 00:06:48,325
+Worker Valery Khodemchuk vanished under the rubble; his body was never
+
+98
+00:06:48,325 --> 00:06:53,540
+found. His colleague Vladimir Shashenok died hours later.
+
+99
+00:06:53,640 --> 00:06:58,251
+As for Akimov and Toptunov… they died weeks later, in a Moscow
+
+100
+00:06:58,251 --> 00:07:00,110
+hospital, from radiation.
+
+101
+00:07:00,210 --> 00:07:05,760
+In Pripyat, people woke up on Saturday as if nothing had happened:
+
+102
+00:07:05,760 --> 00:07:09,460
+children at school… weddings in the streets.
+
+103
+00:07:09,560 --> 00:07:15,082
+Residents were only told to leave about 36 hours later. They were
+
+104
+00:07:15,082 --> 00:07:18,820
+told: just 3 days… and they never came back.
+
+105
+00:07:18,920 --> 00:07:24,028
+On April 28, a nuclear plant in Sweden detected radiation on its
+
+106
+00:07:24,028 --> 00:07:27,620
+workers… radiation that did not come from it.
+
+107
+00:07:27,720 --> 00:07:31,100
+Only then did Moscow admit it, in a short statement.
+
+108
+00:07:31,200 --> 00:07:38,057
+As for Gorbachev, he only spoke to his people on May 14… 18 days
+
+109
+00:07:38,057 --> 00:07:38,700
+later.
+
+110
+00:07:38,800 --> 00:07:45,566
+In 1987, the plant director Viktor Bryukhanov, chief engineer Nikolai
+
+111
+00:07:45,566 --> 00:07:49,390
+Fomin… and Anatoly Dyatlov stood trial.
+
+112
+00:07:49,490 --> 00:07:55,163
+The verdict: 10 years in prison for each of them. And the message was
+
+113
+00:07:55,163 --> 00:07:57,300
+clear: it was human error.
+
+114
+00:07:57,400 --> 00:08:02,799
+But in 1992, an advisory group of the International Atomic Energy
+
+115
+00:08:02,799 --> 00:08:07,450
+Agency revised its first report… and tipped the balance.
+
+116
+00:08:07,550 --> 00:08:12,711
+The new report said the reactor itself had serious design flaws… and
+
+117
+00:08:12,711 --> 00:08:16,050
+that operators had not been told about them.
+
+118
+00:08:16,150 --> 00:08:21,943
+In fact, the rod-tip problem was known before the accident… at another
+
+119
+00:08:21,943 --> 00:08:22,440
+plant.
+
+120
+00:08:22,540 --> 00:08:29,107
+Dyatlov left prison ill before the end of his sentence, and until his
+
+121
+00:08:29,107 --> 00:08:33,770
+death in 1995 he blamed the reactor design first.
+
+122
+00:08:33,870 --> 00:08:40,259
+So who is responsible? Men who broke the rules on a tiring night… or a
+
+123
+00:08:40,259 --> 00:08:46,100
+system that hid its machine's flaws, even from those who ran it?
+
+124
+00:08:46,200 --> 00:08:51,320
+Perhaps the most honest answer… is that the disaster needed both.
+
+125
+00:08:51,420 --> 00:08:55,604
+Tell us in the comments: if you had been in Toptunov's place that
+
+126
+00:08:55,604 --> 00:08:57,600
+night… would you have objected?
+
+127
+00:08:57,700 --> 00:09:01,780
+Subscribe to the channel and turn on the bell… so you don't miss the
+
+128
+00:09:01,780 --> 00:09:02,380
+next file.

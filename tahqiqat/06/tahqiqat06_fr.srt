@@ -1,0 +1,567 @@
+1
+00:00:00,000 --> 00:00:05,192
+Dans une salle de contrôle calme, un homme a appuyé sur un petit
+
+2
+00:00:05,192 --> 00:00:08,600
+bouton… un bouton conçu pour tout arrêter.
+
+3
+00:00:08,700 --> 00:00:13,589
+4 secondes plus tard… le réacteur numéro 4 de la centrale de
+
+4
+00:00:13,589 --> 00:00:15,300
+Tchernobyl explosait.
+
+5
+00:00:15,400 --> 00:00:19,991
+Cette nuit-là n'était pas une nuit d'accident. C'était une nuit de
+
+6
+00:00:19,991 --> 00:00:21,800
+test… un test de sécurité.
+
+7
+00:00:21,900 --> 00:00:25,811
+Alors comment un test censé protéger le réacteur… est-il devenu la
+
+8
+00:00:25,811 --> 00:00:28,300
+pire catastrophe nucléaire de l'histoire ?
+
+9
+00:00:28,400 --> 00:00:33,095
+Et qui est vraiment responsable : les hommes dans la salle… ou une
+
+10
+00:00:33,095 --> 00:00:35,300
+machine qui cachait un secret ?
+
+11
+00:00:35,400 --> 00:00:39,500
+Voici le dossier de la nuit qui a changé le monde… sur Rawi Zone.
+
+12
+00:00:39,600 --> 00:00:43,525
+La portée de Rawi Zone est restreinte… aidez-nous : abonnez-vous et
+
+13
+00:00:43,525 --> 00:00:47,041
+partagez la vidéo, pour continuer à diffuser l'info juste et
+
+14
+00:00:47,041 --> 00:00:49,560
+l'analyse… le lien est dans la description.
+
+15
+00:00:49,660 --> 00:00:55,428
+Nous sommes en Ukraine soviétique, à environ 100 kilomètres au nord de
+
+16
+00:00:55,428 --> 00:00:55,840
+Kiev.
+
+17
+00:00:55,940 --> 00:00:59,898
+Ici se dresse la centrale de Tchernobyl, fierté de l'énergie
+
+18
+00:00:59,898 --> 00:01:03,460
+soviétique : 4 réacteurs, et 2 autres en construction.
+
+19
+00:01:03,560 --> 00:01:08,786
+À côté, une ville jeune, Pripiat, construite pour les ouvriers de la
+
+20
+00:01:08,786 --> 00:01:12,860
+centrale et leurs familles… près de 50 000 habitants.
+
+21
+00:01:12,960 --> 00:01:17,842
+Les réacteurs de la centrale sont d'un modèle soviétique appelé RBMK…
+
+22
+00:01:17,842 --> 00:01:22,583
+puissant et bon marché… mais avec des défauts que la plupart de ses
+
+23
+00:01:22,583 --> 00:01:24,140
+opérateurs ignoraient.
+
+24
+00:01:24,240 --> 00:01:27,993
+Le problème que les ingénieurs voulaient résoudre était simple : que
+
+25
+00:01:27,993 --> 00:01:31,360
+se passe-t-il si la centrale elle-même perd son électricité ?
+
+26
+00:01:31,460 --> 00:01:35,677
+Les pompes de refroidissement ont besoin d'électricité… et les
+
+27
+00:01:35,677 --> 00:01:40,370
+générateurs de secours mettent environ une minute entière à démarrer.
+
+28
+00:01:40,470 --> 00:01:45,930
+Une minute sans refroidissement… c'est très long pour un réacteur
+
+29
+00:01:45,930 --> 00:01:46,770
+nucléaire.
+
+30
+00:01:46,870 --> 00:01:52,803
+L'idée : laisser la turbine tourner sur son élan, pour produire assez
+
+31
+00:01:52,803 --> 00:01:56,070
+d'électricité et couvrir cette minute.
+
+32
+00:01:56,170 --> 00:02:02,026
+Le test avait déjà été fait plusieurs fois… sans succès. Il fallait le
+
+33
+00:02:02,026 --> 00:02:06,460
+réussir cette fois, avant une maintenance programmée.
+
+34
+00:02:06,560 --> 00:02:10,223
+Le matin du 25 avril, l'équipe commence à baisser la puissance du
+
+35
+00:02:10,223 --> 00:02:11,970
+réacteur pour préparer le test.
+
+36
+00:02:12,070 --> 00:02:16,236
+Mais l'après-midi, le centre de distribution d'électricité de Kiev
+
+37
+00:02:16,236 --> 00:02:19,770
+appelle : la ville a besoin d'énergie… reportez le test.
+
+38
+00:02:19,870 --> 00:02:24,860
+Le réacteur reste donc à mi-puissance… pendant environ 10 heures.
+
+39
+00:02:24,960 --> 00:02:29,840
+Et pendant cette attente, le plus important change : l'équipe.
+
+40
+00:02:29,940 --> 00:02:33,900
+L'équipe de jour qui avait préparé le test s'en va… et l'équipe de
+
+41
+00:02:33,900 --> 00:02:36,300
+nuit arrive, sans s'attendre à le mener.
+
+42
+00:02:36,400 --> 00:02:41,050
+À la tête de l'équipe : Alexandre Akimov, chef de quart.
+
+43
+00:02:41,150 --> 00:02:47,721
+Au pupitre du réacteur : Leonid Toptounov… un ingénieur de 25 ans, peu
+
+44
+00:02:47,721 --> 00:02:49,880
+expérimenté à ce poste.
+
+45
+00:02:49,980 --> 00:02:54,838
+Et au-dessus d'eux, l'homme qui supervise le test : Anatoli Diatlov,
+
+46
+00:02:54,838 --> 00:02:58,410
+ingénieur en chef adjoint… connu pour sa sévérité.
+
+47
+00:02:58,510 --> 00:03:02,820
+Et la pression était claire : le test devait être fait cette nuit.
+
+48
+00:03:02,920 --> 00:03:08,469
+Peu après minuit, pendant que Toptounov baissait la puissance…
+
+49
+00:03:08,469 --> 00:03:09,990
+l'imprévu arrive.
+
+50
+00:03:10,090 --> 00:03:13,260
+La puissance du réacteur s'effondre soudain presque à zéro.
+
+51
+00:03:13,360 --> 00:03:17,613
+Le réacteur est désormais « empoisonné », comme disent les ingénieurs
+
+52
+00:03:17,613 --> 00:03:21,495
+: un gaz appelé xénon s'est accumulé dans le cœur et étouffe la
+
+53
+00:03:21,495 --> 00:03:22,050
+réaction.
+
+54
+00:03:22,150 --> 00:03:26,371
+Les règles dans ce cas sont claires : arrêter le réacteur… et attendre
+
+55
+00:03:26,371 --> 00:03:28,060
+une journée entière ou plus.
+
+56
+00:03:28,160 --> 00:03:32,760
+Mais au lieu de ça, l'équipe décide de remonter la puissance.
+
+57
+00:03:32,860 --> 00:03:38,140
+Qui a donné l'ordre ? Les versions divergent : des ouvriers ont dit
+
+58
+00:03:38,140 --> 00:03:43,105
+que c'était Diatlov… Diatlov, selon sa version, affirmait qu'il
+
+59
+00:03:43,105 --> 00:03:47,360
+n'était pas dans la salle au moment de l'effondrement.
+
+60
+00:03:47,460 --> 00:03:53,737
+Pour remonter la puissance, ils retirent les barres de contrôle du
+
+61
+00:03:53,737 --> 00:03:56,210
+cœur… l'une après l'autre.
+
+62
+00:03:56,310 --> 00:04:02,836
+À 1 h, la puissance n'atteint qu'environ 200 mégawatts… bien moins que
+
+63
+00:04:02,836 --> 00:04:04,700
+ce qu'exige le test.
+
+64
+00:04:04,800 --> 00:04:10,932
+Et dans le cœur, il ne reste que très peu de barres… bien moins que ce
+
+65
+00:04:10,932 --> 00:04:13,210
+que permettent les règles.
+
+66
+00:04:13,310 --> 00:04:19,990
+1 h 23 min 4 s. Le test commence.
+
+67
+00:04:20,090 --> 00:04:24,071
+La vapeur vers la turbine est coupée… et les pompes de refroidissement
+
+68
+00:04:24,071 --> 00:04:24,810
+ralentissent.
+
+69
+00:04:24,910 --> 00:04:30,799
+L'eau qui refroidit le cœur circule plus lentement… chauffe davantage…
+
+70
+00:04:30,799 --> 00:04:33,070
+et se transforme en vapeur.
+
+71
+00:04:33,170 --> 00:04:39,902
+C'est là qu'apparaît le premier secret de ce réacteur : dans le RBMK,
+
+72
+00:04:39,902 --> 00:04:44,780
+plus il y a de vapeur… plus la puissance augmente.
+
+73
+00:04:44,880 --> 00:04:50,848
+Plus de puissance, c'est plus de chaleur… plus de chaleur, c'est plus
+
+74
+00:04:50,848 --> 00:04:54,480
+de vapeur. Une boucle qui s'auto-alimente.
+
+75
+00:04:54,580 --> 00:04:59,900
+Pendant 36 secondes, tout semblait normal sur les écrans.
+
+76
+00:05:00,000 --> 00:05:09,720
+Puis, à 1 h 23 min 40 s… le bouton est pressé : AZ-5.
+
+77
+00:05:09,820 --> 00:05:13,859
+Le bouton d'arrêt d'urgence. Toutes les barres descendent ensemble
+
+78
+00:05:13,859 --> 00:05:15,450
+pour éteindre le réacteur.
+
+79
+00:05:15,550 --> 00:05:19,619
+Pourquoi a-t-il été pressé ? Aujourd'hui encore personne ne le sait
+
+80
+00:05:19,619 --> 00:05:23,869
+avec certitude : une alarme ? Ou un simple arrêt normal en fin de test
+
+81
+00:05:23,869 --> 00:05:23,930
+?
+
+82
+00:05:24,030 --> 00:05:28,202
+Mais le plus dangereux, c'est ce qui s'est passé ensuite… et voici le
+
+83
+00:05:28,202 --> 00:05:29,170
+deuxième secret.
+
+84
+00:05:29,270 --> 00:05:33,917
+Au bout de ces barres, il y a des morceaux de graphite. En descendant,
+
+85
+00:05:33,917 --> 00:05:37,967
+ils chassent l'eau des canaux… et la puissance monte quelques
+
+86
+00:05:37,967 --> 00:05:39,760
+instants, avant de baisser.
+
+87
+00:05:39,860 --> 00:05:45,003
+Dans un réacteur calme, ces instants ne signifient rien. Mais dans un
+
+88
+00:05:45,003 --> 00:05:48,730
+réacteur au bord du gouffre… ils sont l'étincelle.
+
+89
+00:05:48,830 --> 00:05:52,075
+Les barres se bloquent à mi-course. Et la puissance bondit à des
+
+90
+00:05:52,075 --> 00:05:54,560
+dizaines de fois son niveau en quelques secondes.
+
+91
+00:05:54,660 --> 00:06:02,727
+Et à 1 h 23 min 44 s… une explosion, puis une deuxième quelques
+
+92
+00:06:02,727 --> 00:06:05,160
+instants plus tard.
+
+93
+00:06:05,260 --> 00:06:11,496
+Le couvercle du réacteur, plus de 1 000 tonnes, est projeté en l'air…
+
+94
+00:06:11,496 --> 00:06:14,840
+et le cœur se retrouve à ciel ouvert.
+
+95
+00:06:14,940 --> 00:06:20,378
+Dans la salle de contrôle, tout a tremblé… et les lumières se sont
+
+96
+00:06:20,378 --> 00:06:21,120
+éteintes.
+
+97
+00:06:21,220 --> 00:06:26,175
+Akimov et Diatlov ont cru qu'un réservoir d'eau avait explosé… et que
+
+98
+00:06:26,175 --> 00:06:27,970
+le réacteur était intact.
+
+99
+00:06:28,070 --> 00:06:31,646
+Des ouvriers ont donc été envoyés pomper de l'eau dans un cœur… qui
+
+100
+00:06:31,646 --> 00:06:32,500
+n'existait plus.
+
+101
+00:06:32,600 --> 00:06:36,595
+Dehors, les pompiers montaient sur le toit sans aucune protection
+
+102
+00:06:36,595 --> 00:06:40,837
+contre les radiations… beaucoup ignoraient qu'ils faisaient face à un
+
+103
+00:06:40,837 --> 00:06:41,820
+réacteur ouvert.
+
+104
+00:06:41,920 --> 00:06:46,972
+L'ouvrier Valeri Khodemtchouk a disparu sous les décombres ; son corps
+
+105
+00:06:46,972 --> 00:06:51,663
+n'a jamais été retrouvé. Son collègue Vladimir Chachenok est mort
+
+106
+00:06:51,663 --> 00:06:53,540
+quelques heures plus tard.
+
+107
+00:06:53,640 --> 00:06:57,140
+Quant à Akimov et Toptounov… ils sont morts quelques semaines plus
+
+108
+00:06:57,140 --> 00:07:00,110
+tard, dans un hôpital de Moscou, à cause des radiations.
+
+109
+00:07:00,210 --> 00:07:05,090
+À Pripiat, les gens se sont réveillés samedi matin comme si de rien
+
+110
+00:07:05,090 --> 00:07:09,460
+n'était : des enfants à l'école… des mariages dans les rues.
+
+111
+00:07:09,560 --> 00:07:14,471
+On n'a demandé aux habitants de partir qu'environ 36 heures plus tard.
+
+112
+00:07:14,471 --> 00:07:18,820
+On leur a dit : 3 jours seulement… ils ne sont jamais revenus.
+
+113
+00:07:18,920 --> 00:07:23,510
+Le 28 avril, une centrale nucléaire en Suède détecte des radiations
+
+114
+00:07:23,510 --> 00:07:27,620
+sur ses employés… des radiations qui ne venaient pas d'elle.
+
+115
+00:07:27,720 --> 00:07:30,623
+C'est seulement alors que Moscou a reconnu l'accident, dans un bref
+
+116
+00:07:30,623 --> 00:07:31,100
+communiqué.
+
+117
+00:07:31,200 --> 00:07:37,305
+Quant à Gorbatchev, il ne s'est adressé à son peuple que le 14 mai… 18
+
+118
+00:07:37,305 --> 00:07:38,700
+jours plus tard.
+
+119
+00:07:38,800 --> 00:07:44,561
+En 1987, le directeur de la centrale Viktor Brioukhanov, l'ingénieur
+
+120
+00:07:44,561 --> 00:07:49,390
+en chef Nikolaï Fomine… et Anatoli Diatlov ont été jugés.
+
+121
+00:07:49,490 --> 00:07:55,245
+Le verdict : 10 ans de prison pour chacun. Et le message était clair :
+
+122
+00:07:55,245 --> 00:07:57,300
+c'est une erreur humaine.
+
+123
+00:07:57,400 --> 00:08:02,066
+Mais en 1992, un groupe consultatif de l'Agence internationale de
+
+124
+00:08:02,066 --> 00:08:06,876
+l'énergie atomique a révisé son premier rapport… et fait pencher la
+
+125
+00:08:06,876 --> 00:08:07,450
+balance.
+
+126
+00:08:07,550 --> 00:08:11,557
+Le nouveau rapport disait que le réacteur lui-même avait de graves
+
+127
+00:08:11,557 --> 00:08:15,504
+défauts de conception… et que les opérateurs n'en avaient pas été
+
+128
+00:08:15,504 --> 00:08:16,050
+informés.
+
+129
+00:08:16,150 --> 00:08:21,097
+Le problème du bout des barres était même connu avant l'accident… dans
+
+130
+00:08:21,097 --> 00:08:22,440
+une autre centrale.
+
+131
+00:08:22,540 --> 00:08:27,288
+Diatlov est sorti de prison malade avant la fin de sa peine, et
+
+132
+00:08:27,288 --> 00:08:32,187
+jusqu'à sa mort en 1995, il a tenu la conception du réacteur pour
+
+133
+00:08:32,187 --> 00:08:33,770
+première responsable.
+
+134
+00:08:33,870 --> 00:08:38,626
+Alors qui est responsable ? Des hommes qui ont enfreint les règles par
+
+135
+00:08:38,626 --> 00:08:42,907
+une nuit épuisante… ou un système qui cachait les défauts de sa
+
+136
+00:08:42,907 --> 00:08:46,100
+machine, même à ceux qui la faisaient tourner ?
+
+137
+00:08:46,200 --> 00:08:50,309
+La réponse la plus honnête est peut-être… que la catastrophe a eu
+
+138
+00:08:50,309 --> 00:08:51,320
+besoin des deux.
+
+139
+00:08:51,420 --> 00:08:56,055
+Dites-nous en commentaire : à la place de Toptounov cette nuit-là…
+
+140
+00:08:56,055 --> 00:08:57,600
+auriez-vous protesté ?
+
+141
+00:08:57,700 --> 00:09:01,455
+Abonnez-vous à la chaîne et activez la cloche… pour ne pas manquer le
+
+142
+00:09:01,455 --> 00:09:02,380
+prochain dossier.
