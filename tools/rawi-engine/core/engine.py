@@ -95,7 +95,7 @@ def scenes(f):
     return _sc[f]
 def fit(f,ss,d):
     """cale le plan dans la scène qui contient ss : (début, vitesse)"""
-    C=[0]+scenes(f)+[probe(f)[2]];a=max(c for c in C if c<=ss+.12);b=min(c for c in C if c>ss+.12)
+    D_=probe(f)[2];ss=min(ss,max(0,D_-min(d,D_)-.2));C=[0]+scenes(f)+[probe(f)[2]];a=max(c for c in C if c<=ss+.12);b=min(c for c in C if c>ss+.12)
     a+=.05;b-=.07;L=b-a
     if L<=.3:return ss,1
     ss=max(a,ss)
