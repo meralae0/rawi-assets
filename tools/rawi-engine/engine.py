@@ -192,6 +192,7 @@ def frames(sh,only=None):
         for i,g in enumerate(under(v,n,snap=False)):
             if i not in RI:continue
             t=i/FPS;g=g if g.flags.writeable else g.copy()
+            if hasattr(ST_,'subt'):ST_.subt(g,t,E);yield ov(g);continue
             g=ST_.grad(g);ST_.bar(g,ST_.RX+22,ST_.BY-60,ST_.BY+62,t);ST_.right(g,'تسجيل أصليّ  ·  '+E.get('lab',''),'P500',34,ST_.RX,ST_.BY-34,t,.1,ST_.GY)
             if E.get('hide'):x,y,w,h=E['hide'];r=g[y:y+h,x:x+w];r[:]=cv2.GaussianBlur(r,(0,0),18)
             for p,q,s in E['sub']:
@@ -204,6 +205,7 @@ def trans(k):
     if getattr(PL,'NOFADE',0) and SH[k][2]=='t':return None
     if k<1 or SH[k][1]-SH[k][0]<1.3 or SH[k-1][2]=='X' or SH[k][2]=='X':return None
     if SH[k][2]=='t' and SH[k][3][1][0] in('stamp','quote') and SH[k-1][2]!='m':return 'fondu'
+    if SH[k][2]=='m' and SH[k][3][0][0]=='black':return None
     if SH[k][2]=='m' and SH[k-1][2] in('r','t'):return getattr(PL,'MTR','zoom')
 def last(k):
     s=SH[k];n=max(1,round(s[1]*FPS)-round(s[0]*FPS));f=None
@@ -264,7 +266,7 @@ def audio():
         if k=='IN':put(pcm(INTRO,0,INL,'loudnorm=I=-16:TP=-1.5:LRA=11',2),t,.9,.02,.2)
         elif k=='chap':put(pcm(RA+'sfx/page_turn_ms.wav',ch=2),t+.05,.55)
         else:
-            E=EX[k];f,a=E['a'];put(pcm(VD+f,a,d-.05,AF if E.get('phone') else AF2),t,.95,.05,.12)
+            E=EX[k];f,a=E['a'];put(pcm(f if f[0]=='/' else VD+f,a,d-.05,AF if E.get('phone') else AF2),t,.95,.05,.12)
     if getattr(PL,'AMB',0):   # ambiance vent (bruit filtré), coupée net aux silences
         from scipy.signal import butter,sosfilt
         rg=np.random.default_rng(4);N=len(M);w=rg.normal(0,1,N).astype(np.float32);tt=np.arange(N)/SR;lo=sosfilt(butter(2,[70,420],'band',fs=SR,output='sos'),w);hi=sosfilt(butter(2,[500,1500],'band',fs=SR,output='sos'),w)
@@ -281,6 +283,7 @@ def audio():
             ST_.SIM=None;n=max(map(len,v));v=np.array([x+[0.]*(n-len(x)) for x in v]);return np.clip(np.diff(v,axis=0,prepend=v[:1]),0,None).sum(1)*R_
         for a_,b_,k_,q_ in SH:
             d=b_-a_
+            if k_=='m' and q_[0][0]=='black':continue
             if k_=='m':put(pg,a_,.28);g=ink_t(lambda t:PL.maps(q_[0],t,d,cine),d)
             elif k_=='t':g=ink_t(lambda t:ST_.KIND[q_[1][0]](O.copy(),t,d,*q_[1][1:]),d)
             elif k_=='X' and q_[0]=='chap':g=ink_t(lambda t:ST_.chapter(O.copy(),t,d,q_[1][0],q_[1][1]),d)

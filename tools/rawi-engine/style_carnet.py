@@ -9,8 +9,9 @@ sm=lambda u:cl(u)*cl(u)*(3-2*cl(u));E1=lambda t,a,d:cl((t-a)/d)
 R0=np.random.default_rng(2)
 def _n(s,a,w=W,h=H):return cv2.resize(R0.normal(0,1,(h//s+2,w//s+2)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)*a
 def page():
+    W,H=1920,1080
     if 'pg' not in _c:
-        p=np.full((H,W,3),(214,231,238),np.float32);p+=(_n(1,2.6)+_n(3,2.4)+_n(300,2.2))[...,None];r=np.random.default_rng(5)
+        p=np.full((H,W,3),(214,231,238),np.float32);p+=(_n(1,2.6,W,H)+_n(3,2.4,W,H)+_n(300,2.2,W,H))[...,None];r=np.random.default_rng(5)
         for _ in range(420):
             x,y,a,l=r.integers(0,W),r.integers(0,H),r.uniform(0,6.3),r.uniform(8,26);cv2.line(p,(int(x),int(y)),(int(x+l*math.cos(a)),int(y+l*math.sin(a))),[float(v) for v in np.array((214,231,238))-r.uniform(5,13)],1,cv2.LINE_AA)
         X,Y=np.meshgrid(np.linspace(-1,1,W),np.linspace(-1,1,H));p*=(1-.24*np.clip(((X-.15)**2+Y**2-.25),0,1.4))[...,None];p=np.clip(p,0,255).astype(np.uint8)
@@ -70,7 +71,7 @@ def slip(f,t,d,rows,w=None,at=.1):
     for i,((s,z,c),h) in enumerate(zip(rows,hh)):y+=h;pen(p,s,z,W_-62,y-int(z*.28),t,at+.25+i*.55,.65,c)
     u=eo((t-at+.05)/.45)*(1 if t<d-.25 or d<1.8 else cl((d-t)/.25))
     if u<=0:return
-    cx=1800-W_/2;cy=1000-H_/2+(1-u)*60;A=cv2.getRotationMatrix2D((W_/2,H_/2),-1.6+2*(1-u),1);A[:,2]+=(cx-W_/2,cy-H_/2)
+    cx=(1800 if W>H else 1010)-W_/2;cy=1000-H_/2+(1-u)*60;A=cv2.getRotationMatrix2D((W_/2,H_/2),-1.6+2*(1-u),1);A[:,2]+=(cx-W_/2,cy-H_/2)
     x0,y0,x1,y1=[int(v) for v in (max(0,cx-W_/2-60),max(0,cy-H_/2-60),min(W,cx+W_/2+60),min(H,cy+H_/2+60))];A[:,2]-=(x0,y0);S=(x1-x0,y1-y0);mm=cv2.warpAffine(m,A,S);sh=cv2.GaussianBlur(np.roll(mm,(14,8),(0,1)),(0,0),14)[...,None]/255.*.6*u;q=cv2.warpAffine(p,A,S);a=mm[...,None]/255.*u;r=f[y0:y1,x0:x1];r[:]=(r*(1-sh)*(1-a)+q*a).astype(np.uint8)
 def stamp(f,t,d,main,sub=''):slip(f,t,d,[(main,104,RED)]+([(sub,66,INK)] if sub else []))
 def num(f,t,d,val,unit,lab):slip(f,t,d,[((unit and f'{val} {unit}') or val,110,RED)]+([(lab,66,INK)] if lab else []))
@@ -90,3 +91,12 @@ def turn(a,b,k):
         if x:f[:,:x]*=(1-np.exp(-(x-np.arange(x))/90.)*.45*math.sin(math.pi*min(1,k+.1)))[None,:,None]
         f[:,x:]=q
     return f.astype(np.uint8)
+
+def subt(f,t,E):
+    """extrait sonore original : étiquette + traduction manuscrite sur une bande de papier"""
+    def band(s,z,c,y,k):
+        w=int(_ink(s,'RQ',z,(0,0,0))[2])+110;h=int(z*2.15);p=page()[230:230+h,200:200+w].copy() if w<1650 else cv2.resize(page()[230:230+h,150:1780],(w,h));pen(p,s,z,w-52,int(h*.64),9,0,.5,c)
+        lay(f,p,W/2 if k else 1800-w/2,y,-.5 if k else .8,.55)
+    band(E.get('lab',''),46,INK,190,0)
+    for a,b,s in E['sub']:
+        if a<=t<b:band(s,84,RED if s.startswith('—') else INK,935,1)
