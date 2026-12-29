@@ -272,13 +272,23 @@ def audio():
         for a_,b_ in PL.AMB:
             t0,t1=cue(*a_),cue(*b_);x=w[int(t0*SR):int(t1*SR),None].repeat(2,1).astype(np.float32);put(x,t0,1,min(1.5,(t1-t0)/3),.03)
     for c_,g_ in getattr(PL,'HIT',[]):put(pcm(RA+'sfx/impact_thud.wav',ch=2),cue(*c_),g_)
-    if getattr(PL,'PEN',0):   # stylo sur papier + page tournée (habillage carnet)
+    if getattr(PL,'PEN',0):   # stylo feutré : suit image par image l'encre réellement posée
         from scipy.signal import butter,sosfilt
-        rg=np.random.default_rng(7);nz=sosfilt(butter(2,[1800,6500],'band',fs=SR,output='sos'),rg.normal(0,1,SR*12));tt=np.arange(SR*12)/SR;nz=nz*np.clip(np.sin(tt*2*np.pi*4.3+2*np.sin(tt*5))+.35,0,1)*(.6+.4*np.sin(tt*2*np.pi*1.1)**2);nz=(nz/np.sqrt((nz**2).mean())*10**(-39/20))[:,None].repeat(2,1).astype(np.float32);pg=pcm(RA+'sfx/page_turn_ms.wav',ch=2)
+        rg=np.random.default_rng(7);pg=pcm(RA+'sfx/page_turn_ms.wav',ch=2);O=np.zeros((H,W,3),np.uint8);R_=120
+        def ink_t(fn,d):
+            v=[]
+            for i in range(int(d*R_)):ST_.SIM=[];fn(i/R_);v.append(list(ST_.SIM))
+            ST_.SIM=None;n=max(map(len,v));v=np.array([x+[0.]*(n-len(x)) for x in v]);return np.clip(np.diff(v,axis=0,prepend=v[:1]),0,None).sum(1)*R_
         for a_,b_,k_,q_ in SH:
-            if k_=='m':put(pg,a_,.4);put(nz[:int(min(b_-a_-.3,4.5)*SR)],a_+.3,1,.05,.2)
-            elif k_=='t':put(nz[SR:SR+int(min(b_-a_-.3,1.5)*SR)],a_+.3,.8,.05,.2)
-            elif k_=='X' and q_[0]=='chap':put(nz[2*SR:2*SR+int(1.0*SR)],a_+.2,1,.05,.2)
+            d=b_-a_
+            if k_=='m':put(pg,a_,.28);g=ink_t(lambda t:PL.maps(q_[0],t,d,cine),d)
+            elif k_=='t':g=ink_t(lambda t:ST_.KIND[q_[1][0]](O.copy(),t,d,*q_[1][1:]),d)
+            elif k_=='X' and q_[0]=='chap':g=ink_t(lambda t:ST_.chapter(O.copy(),t,d,q_[1][0],q_[1][1]),d)
+            else:continue
+            if g.max()<=0:continue
+            n=int(d*SR);g=np.clip(g/np.percentile(g[g>0],80),0,1.2)**.7;g=np.interp(np.arange(n)/SR,np.arange(len(g))/R_,g);g=sosfilt(butter(1,18,fs=SR,output='sos'),g)
+            w=rg.normal(0,1,n);w=sosfilt(butter(2,[350,1900],'band',fs=SR,output='sos'),w);w/=np.sqrt((w**2).mean());x=(w*g*10**(-45/20))[:,None].repeat(2,1).astype(np.float32);put(x,a_,1,.01,.05)
+            if __name__=='__main__' and k_=='m':print('stylo',q_[0][0],'%.2f-%.2f'%(np.argmax(g>.1)/SR,(n-np.argmax(g[::-1]>.1))/SR),'/ %.1f'%d)
     M=M[:int(TOT*SR)];M.tofile('mix.f32')
     subprocess.run(f"ffmpeg -v error -y -f f32le -ar {SR} -ac 2 -i mix.f32 -af 'acompressor=threshold=-20dB:ratio=2.2:attack=8:release=160,loudnorm=I=-14:TP=-1.5:LRA=8,alimiter=limit=0.87:level=false,aresample=48000' -ar 48000 mix.wav",shell=True)
     r=subprocess.run('ffmpeg -hide_banner -i mix.wav -af ebur128=peak=true,silencedetect=n=-50dB:d=1.3 -f null -',shell=True,capture_output=True,text=True).stderr;print(re.findall(r'I:\s+(\S+) LUFS',r)[-1],re.findall(r'Peak:\s+(\S+)',r)[-1],[l.split('] ')[-1] for l in r.split('\n') if 'silence_end' in l])
