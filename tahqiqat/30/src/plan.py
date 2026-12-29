@@ -74,4 +74,4 @@ def m_trace(t,d):
     for i in range(int(6*S.E1(t,1.5,.9)+.01)):x=960-i*140;y=740+(i%2)*56;S.stroke(f,S.ell(x,y,40,17),1,S.RED,5);S.stroke(f,S.ell(x+62,y,15,13),1,S.RED,5)
     return f
 AMB=[((1,5,'ويبدا'),(1,6,0))] if ONLY else []
-HIT=[((0,3,'قنبله'),.5),((0,6,'يعترف'),.45),((1,5,'برج'),.4)];PEN=1
+HIT=[];PEN=1   # coups « impact_thud » retirés : Alae les trouve gênants (29 déc.)
