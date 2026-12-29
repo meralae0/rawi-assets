@@ -1,93 +1,86 @@
-import sys;sys.path[:0]=['/home/claude/ep','/home/claude/ep/core']
-import styles_demo as D, style as S, cv2, numpy as np, math, subprocess
-W,H=1920,1080;E1=D.E1;INK=(105,46,20);RED=(36,28,180)
-ph=lambda n:cv2.imread(f'/home/claude/ep/30/ph/t{n}.png')[2:252]
-def soft(u):return u*u*(3-2*u)
-def page(seed):
-    p=np.full((H,W,3),(214,231,238),np.float32);p+=(D.noise(1,2.6)+D.noise(3,2.4)+D.noise(300,2.2))[...,None];fb=np.random.default_rng(5)
-    for _ in range(420):
-        x,y,a,l=fb.integers(0,W),fb.integers(0,H),fb.uniform(0,6.3),fb.uniform(8,26);cv2.line(p,(int(x),int(y)),(int(x+l*math.cos(a)),int(y+l*math.sin(a))),[float(v) for v in np.array((214,231,238))-fb.uniform(5,13)],1,cv2.LINE_AA)
-    X,Y=np.meshgrid(np.linspace(-1,1,W),np.linspace(-1,1,H));p*=(1-.24*np.clip(((X-.15)**2+Y**2-.25),0,1.4))[...,None];p=np.clip(p,0,255).astype(np.uint8)
-    for y in range(140,1060,76):cv2.line(p,(0,y),(W,y),(220,198,176),2,cv2.LINE_AA)
-    cv2.line(p,(1800,0),(1800,H),(150,150,222),3,cv2.LINE_AA)
-    g=np.clip((np.arange(W)-1870)/50.,0,1)[None,:,None]*.35;return (p*(1-g)).astype(np.uint8)
-PG=page(1)
-def pic(n,w,vig=True):
-    f=ph(n);h=int(w*f.shape[0]/f.shape[1]);q=cv2.resize(cv2.bilateralFilter(f,5,28,4),(w,h),interpolation=cv2.INTER_CUBIC).astype(np.float32)
-    g=q.mean(2,keepdims=True);q=(q*.55+g*.45)*np.array([.93,.99,1.05]);q+=np.random.default_rng(n).normal(0,5,(h,w,1));q=np.clip(q,0,255).astype(np.uint8)
-    q[::3]=(q[::3]*.93).astype(np.uint8);return cv2.copyMakeBorder(q,20,64,20,20,cv2.BORDER_CONSTANT,value=(226,236,240))
-def tape(f,cx,cy,a):
-    M=cv2.getRotationMatrix2D((cx,cy),a,1);b=np.int32(cv2.transform(np.float32([[[cx-85,cy-24],[cx+85,cy-24],[cx+85,cy+24],[cx-85,cy+24]]]),M)[0]);o=f.copy();cv2.fillPoly(o,[b],(178,214,226),cv2.LINE_AA);cv2.addWeighted(o,.62,f,.38,0,f)
-def scr(f,pts,u,c,w):
-    P=np.array(pts,np.float32);n=int(len(P)*u)
+"""Habillage « carnet » : papier ligné, stylo bleu/rouge (خط الرقعة), notes collées. Même interface que style.py"""
+import cv2,numpy as np,math,re,os,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import style as B
+from style import ink as _ink,put,soft,eo,cl,W,H,IV,GY
+RX,BY=1776,930;INK=(105,46,20);RED=(36,28,180);_c={}
+sm=lambda u:cl(u)*cl(u)*(3-2*cl(u));E1=lambda t,a,d:cl((t-a)/d)
+R0=np.random.default_rng(2)
+def _n(s,a,w=W,h=H):return cv2.resize(R0.normal(0,1,(h//s+2,w//s+2)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)*a
+def page():
+    if 'pg' not in _c:
+        p=np.full((H,W,3),(214,231,238),np.float32);p+=(_n(1,2.6)+_n(3,2.4)+_n(300,2.2))[...,None];r=np.random.default_rng(5)
+        for _ in range(420):
+            x,y,a,l=r.integers(0,W),r.integers(0,H),r.uniform(0,6.3),r.uniform(8,26);cv2.line(p,(int(x),int(y)),(int(x+l*math.cos(a)),int(y+l*math.sin(a))),[float(v) for v in np.array((214,231,238))-r.uniform(5,13)],1,cv2.LINE_AA)
+        X,Y=np.meshgrid(np.linspace(-1,1,W),np.linspace(-1,1,H));p*=(1-.24*np.clip(((X-.15)**2+Y**2-.25),0,1.4))[...,None];p=np.clip(p,0,255).astype(np.uint8)
+        for y in range(140,1060,76):cv2.line(p,(0,y),(W,y),(220,198,176),2,cv2.LINE_AA)
+        cv2.line(p,(1800,0),(1800,H),(150,150,222),3,cv2.LINE_AA);g=np.clip((np.arange(W)-1870)/50.,0,1)[None,:,None]*.35;_c['pg']=(p*(1-g)).astype(np.uint8)
+    return _c['pg'].copy()
+def pen(f,s,z,xr,y,t,at=0,d=.9,c=INK,font='RQ'):
+    """écrit de droite à gauche, encre qui multiplie le papier ; renvoie la largeur"""
+    I=_ink(s,font,z,(0,0,0));u=sm(E1(t,at,d))
+    if u<=0:return I[2]
+    k=('pen',s,z,font)
+    if k not in _c:
+        a=I[1][...,0];h,w=a.shape;a=a*np.clip(.9+cv2.resize(np.random.default_rng(len(s)).normal(0,1,(h//5+2,w//5+2)).astype(np.float32),(w,h))*.07,.4,1);_c[k]=1-(1-np.clip(a,0,1))**1.6
+    a=_c[k];h,w=a.shape;b,p=I[3],I[4]
+    if u<1:x=np.arange(w)[None];e=w-p-(w-2*p)*u;a=a*np.clip((x-e)/14,0,1)
+    x0=int(xr-I[2]-p);y0=int(y-b);x1,y1=max(0,x0),max(0,y0);r=f[y1:y0+h,x1:x0+w]
+    if r.size:a=a[y1-y0:,x1-x0:][:r.shape[0],:r.shape[1],None];r[:]=(r*(1-a)+(np.array(c)*.93+r*.07)*a).astype(np.uint8)
+    return I[2]
+def stroke(f,pts,u,c=INK,w=5):
+    P=np.array(pts,np.float32);n=int(len(P)*cl(u))
     if n<2:return
-    m=np.zeros((H,W),np.uint8);r=np.random.default_rng(int(P[0,0]+P[0,1]));k=np.convolve(r.normal(0,1,len(P)+16),np.ones(17)/17,'valid')*4
+    m=np.zeros(f.shape[:2],np.uint8);r=np.random.default_rng(int(abs(P[0,0]+P[0,1])));k=np.convolve(r.normal(0,1,len(P)+16),np.ones(17)/17,'valid')*4
     for i in range(n-1):cv2.line(m,tuple(int(v) for v in P[i]*8),tuple(int(v) for v in P[i+1]*8),255,int(max(2,round(w*(.85+.22*k[i])))),cv2.LINE_AA,3)
-    a=cv2.GaussianBlur(m,(0,0),.7).astype(np.float32)[...,None]/255*.9;C=np.array(c,np.float32);f[:]=(f*(1-a)+(f*(C/255+.05)+C*.12)*a).clip(0,255).astype(np.uint8)
+    a=cv2.GaussianBlur(m,(0,0),.7).astype(np.float32)[...,None]/255*.9;C=np.array(c,np.float32);f[:]=(f*(1-a)+(f*(C/255+.05)*.6+C*.45)*a).clip(0,255).astype(np.uint8)
 def jl(a,b,n=60,j=2.2,s=0):
-    r=np.random.default_rng(s);t=np.linspace(0,1,n);w=cv2.GaussianBlur(r.normal(0,1,(n,2)).astype(np.float32),(1,0),0,sigmaY=5) if 0 else np.stack([np.convolve(r.normal(0,1,n+12),np.ones(13)/13,'valid') for _ in (0,1)],1)*j*3
+    r=np.random.default_rng(s);t=np.linspace(0,1,n);w=np.stack([np.convolve(r.normal(0,1,n+12),np.ones(13)/13,'valid') for _ in (0,1)],1)*j*3
     return [(a[0]+(b[0]-a[0])*q+w[i,0],a[1]+(b[1]-a[1])*q+w[i,1]) for i,q in enumerate(t)]
-def L(f,a,b,u,c=INK,w=5,s=0):scr(f,jl(a,b,s=s),u,c,w)
-def box(f,x,y,w,h,u,c=INK,s=0):
-    p=jl((x,y),(x+w,y+4),40,s=s)+jl((x+w,y+4),(x+w-3,y+h),40,s=s+1)+jl((x+w-3,y+h),(x+3,y+h-3),40,s=s+2)+jl((x+3,y+h-3),(x,y-6),40,s=s+3);scr(f,p,u,c,5)
-def arrow(f,a,b,u,c=RED,s=0):
-    L(f,a,b,min(1,u*1.3),c,6,s)
+def line(f,a,b,u,c=INK,w=5,s=0):stroke(f,jl(a,b,s=s),u,c,w)
+def ell(cx,cy,a,b):return [(cx+(a+6*math.sin(3*q))*math.cos(q-1.2)*(1+.012*q),cy+(b+4*math.cos(2*q))*math.sin(q-1.2)*(1+.015*q)) for q in np.linspace(0,7.1,120)]
+def circle(f,cx,cy,a,b,u,c=RED,w=7):stroke(f,ell(cx,cy,a,b),u,c,w)
+def box(f,x,y,w,h,u,c=INK,s=0):stroke(f,jl((x,y),(x+w,y+4),40,s=s)+jl((x+w,y+4),(x+w-3,y+h),40,s=s+1)+jl((x+w-3,y+h),(x+3,y+h-3),40,s=s+2)+jl((x+3,y+h-3),(x,y-6),40,s=s+3),u,c,5)
+def arrow(f,a,b,u,c=RED,s=0,w=6):
+    line(f,a,b,min(1,u*1.3),c,w,s)
     if u>.77:
         t=math.atan2(b[1]-a[1],b[0]-a[0])
-        for d in (2.6,-2.6):L(f,b,(b[0]+30*math.cos(t+d),b[1]+30*math.sin(t+d)),1,c,6,s+9)
-def T(f,s,z,xr,y,t,at,d=.9,c=INK):
-    u=soft(E1(t,at,d))
-    if u>0:
-        for _ in (0,1):D.mul(f,s,'RQ',z,xr,y,c,u,.06,int(at*10))
-def ph_in(f,q,cx,cy,a,t,at):
-    k=soft(E1(t,at,.35))
-    if k<=0:return f
-    g=D.lay(f.copy(),q,cx,cy-30*(1-k),a+4*(1-k),.5);return cv2.addWeighted(g,k,f,1-k,0) if k<1 else g
-def s1(t):
-    f=PG.copy();f=ph_in(f,P1,560,520,-3,t,-1);tape(f,560,138,-6)
-    T(f,'سبتمبر 2003 — الجولة',66,1740,206,t,.3,.9);L(f,(1740,232),(1190,236),E1(t,1.0,.4),RED,5)
-    T(f,'يفتحُ بابًا… ويشرح.',84,1740,434,t,1.5);T(f,'بابًا آخر… ويشرح.',84,1740,586,t,2.7)
-    T(f,'ماذا لم يقل؟',104,1740,816,t,4.3,.8,RED);scr(f,D.ell(655,640,135,105),E1(t,3.5,.6),RED,7);return f
-def s2(t):
-    f=PG.copy();T(f,'شارع بيتش',70,1740,206,t,.2,.7)
-    L(f,(330,60),(420,1040),E1(t,.5,.6),INK,6,3);L(f,(400,60),(485,1040),E1(t,.6,.6),INK,6,11);T(f,'رسمٌ تقريبيّ',40,760,1010,t,.9,.5)
-    L(f,(470,840),(1240,420),E1(t,1.3,.7),INK,5,8);T(f,'طريقٌ ترابيّ',56,1010,770,t,1.6,.6)
-    c=(1330,370);scr(f,D.ell(*c,46,46),E1(t,2.1,.4),INK,6);L(f,(1310,350),(1350,392),E1(t,2.3,.15),INK,6);L(f,(1350,350),(1310,392),E1(t,2.4,.15),INK,6)
-    T(f,'8631  البرج',74,1740,392,t,2.3,.8);box(f,600,440,215,140,E1(t,3.3,.6),INK,20);T(f,'8645',68,783,532,t,3.7,.5);T(f,'بيتُ المتّصل',62,1000,350,t,4.1,.7,RED)
-    scr(f,D.ell(705,510,170,135),E1(t,4.7,.6),RED,8)
-    if t>5.3:
-        for i in range(int(14*E1(t,5.3,.8))):
-            a,b=(890,490),(1270,385);q=i/14;x,y=a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q;cv2.line(f,(int(x),int(y)),(int(x+16),int(y-4)),RED,7,cv2.LINE_AA)
-    T(f,'صدفة؟',116,1740,930,t,6.0,.6,RED);return f
-def s3(t):
-    f=PG.copy();T(f,'9 صفحات',84,1740,216,t,.2,.6);T(f,'إلى: «رهينةِ القنبلة»',60,1290,216,t,.8,.8,RED)
-    X=[1500,1080,660,240];N=['البنك','تحتَ الحجر','الشريطُ البرتقاليّ','الوعاء']
-    for i,(x,n) in enumerate(zip(X,N)):
-        a=1.7+i*.95;box(f,x-155,400,310,190,E1(t,a,.45),INK,30+7*i);w=S.ink(n,'RQ',50,(0,0,0))[2];T(f,n,50,x+w/2,512,t,a+.25,.5)
-        if i<3:arrow(f,(x-168,495),(x-252,495),E1(t,a+.6,.35),RED,50+i)
-    T(f,'فارغ.',150,400,850,t,5.6,.5,RED);arrow(f,(240,610),(240,730),E1(t,5.3,.3),RED,70);T(f,'أين الصفحةُ الأخيرة؟',78,1740,860,t,6.4,.9);return f
-def s4(t):
-    f=PG.copy();f=ph_in(f,P4,520,520,2.5,t,-1);tape(f,520,136,5)
-    T(f,'سألوه: لماذا ذكرتَ ويلز؟',74,1740,280,t,.3,1.1);L(f,(1740,312),(1130,316),E1(t,1.3,.3),INK,4)
-    T(f,'«أردتُ ألّا تُضيّعوا',86,1740,510,t,2.0,.9,RED);T(f,'وقتَكم… سنتين.»',86,1740,650,t,3.0,.8,RED)
-    T(f,'— روثستاين',58,1330,790,t,4.0,.5);return f
-P1,P4=pic(1300,900),pic(2499,860)
-SC=[(s1,6.2),(s2,7.4),(s3,8.2),(s4,6.2)]
-def turn(a,b,u):
-    """page tournée vers la droite (reliure à droite)"""
-    k=soft(u);x=int(W*k);f=b.copy().astype(np.float32);sh=np.clip(1-(np.arange(W)-0)/1.,0,1)
+        for d in (2.6,-2.6):line(f,b,(b[0]+30*math.cos(t+d),b[1]+30*math.sin(t+d)),1,c,w,s+9)
+def lay(f,p,cx,cy,ang,sh=.5,k=1.):
+    h,w=p.shape[:2];M=cv2.getRotationMatrix2D((w/2,h/2),ang,1);M[:,2]+=(cx-w/2,cy-h/2);m=cv2.warpAffine(np.full((h,w),255,np.uint8),M,(W,H),flags=cv2.INTER_AREA);M2=M.copy();M2[:,2]+=(10,18);s=cv2.resize(cv2.GaussianBlur(cv2.resize(cv2.warpAffine(np.full((h,w),255,np.uint8),M2,(W,H)),(480,270)),(0,0),4.5),(W,H))
+    x0,x1=np.nonzero(s.any(0))[0][[0,-1]];y0,y1=np.nonzero(s.any(1))[0][[0,-1]];sl=(slice(y0,y1+1),slice(x0,x1+1));g=f[sl].astype(np.float32)*(1-sh*k*s[sl][...,None]/255.);q=cv2.warpAffine(p,M,(W,H),flags=cv2.INTER_LINEAR)[sl];a=m[sl][...,None]/255.*k;f[sl]=(g*(1-a)+q*a).astype(np.uint8);return f
+def tape(f,cx,cy,a,k=1):
+    M=cv2.getRotationMatrix2D((cx,cy),a,1);b=np.int32(cv2.transform(np.float32([[[cx-85,cy-24],[cx+85,cy-24],[cx+85,cy+24],[cx-85,cy+24]]]),M)[0]);o=f.copy();cv2.fillPoly(o,[b],(178,214,226),cv2.LINE_AA);cv2.addWeighted(o,.62*k,f,1-.62*k,0,f)
+def frame(q,bot=64):return cv2.copyMakeBorder(q,20,bot,20,20,cv2.BORDER_CONSTANT,value=(226,236,240))
+# ---- note collée en bas à droite d'une vraie image
+def slip(f,t,d,rows,w=None,at=.1):
+    """rows=[(texte,taille,couleur)] sur un bout de page arraché, écrit à la main"""
+    W_=max(int(_ink(s,'RQ',z,(0,0,0))[2]) for s,z,_ in rows)+130;hh=[int(z*1.3) for _,z,_ in rows];H_=sum(hh)+66;k=('slip',W_,H_)
+    if k not in _c:
+        p=page()[200:200+H_+40,300:300+W_].copy() if W_<1400 else cv2.resize(page()[200:600,200:1700],(W_,H_+40));r=np.random.default_rng(W_);e=np.cumsum(r.normal(0,1.6,W_));e=(e-e.min());e=np.clip(e/max(1,e.max())*16,0,16).astype(int);m=np.full(p.shape[:2],255,np.uint8)
+        for x in range(W_):m[:e[x],x]=0
+        _c[k]=(p[:H_],m[:H_])
+    p,m=_c[k];p=p.copy();y=30
+    for i,((s,z,c),h) in enumerate(zip(rows,hh)):y+=h;pen(p,s,z,W_-62,y-int(z*.28),t,at+.25+i*.55,.65,c)
+    u=eo((t-at+.05)/.45)*(1 if t<d-.25 or d<1.8 else cl((d-t)/.25))
+    if u<=0:return
+    cx=1800-W_/2;cy=1000-H_/2+(1-u)*60;A=cv2.getRotationMatrix2D((W_/2,H_/2),-1.6+2*(1-u),1);A[:,2]+=(cx-W_/2,cy-H_/2)
+    x0,y0,x1,y1=[int(v) for v in (max(0,cx-W_/2-60),max(0,cy-H_/2-60),min(W,cx+W_/2+60),min(H,cy+H_/2+60))];A[:,2]-=(x0,y0);S=(x1-x0,y1-y0);mm=cv2.warpAffine(m,A,S);sh=cv2.GaussianBlur(np.roll(mm,(14,8),(0,1)),(0,0),14)[...,None]/255.*.6*u;q=cv2.warpAffine(p,A,S);a=mm[...,None]/255.*u;r=f[y0:y1,x0:x1];r[:]=(r*(1-sh)*(1-a)+q*a).astype(np.uint8)
+def stamp(f,t,d,main,sub=''):slip(f,t,d,[(main,104,RED)]+([(sub,66,INK)] if sub else []))
+def num(f,t,d,val,unit,lab):slip(f,t,d,[((unit and f'{val} {unit}') or val,110,RED)]+([(lab,66,INK)] if lab else []))
+def name(f,t,d,a,b):slip(f,t,d,[(a,86,INK)]+([(b,66,RED)] if b else []))
+def quote(f,t,d,who,*L):slip(f,t,d,([(who,42,RED)] if who else [])+[(l,72,INK) for l in L])
+KIND=dict(stamp=stamp,num=num,name=name,quote=quote)
+def grad(f,k=1.):return f
+def bar(*a,**k):pass
+right=B.right;label=B.label;font=B.font;ink=B.ink
+def chapter(g,t,d,n,s):
+    f=page();circle(f,1610,470,150,140,E1(t,.05,.5),RED,8);I=_ink(str(n),'RQ',230,(0,0,0));pen(f,str(n),230,1610+I[2]/2,545,t,.15,.35,RED);w=pen(f,s,150,1400,520,t,.35,.8);line(f,(1400,590),(1400-w,596),E1(t,.95,.35),RED,6,4);return f
+
+def turn(a,b,k):
+    x=int(W*k);f=b.astype(np.float32)
     if x<W-8:
-        q=cv2.resize(a,(W-x,H),interpolation=cv2.INTER_AREA).astype(np.float32);n=W-x;g=1-.38*math.sin(math.pi*k)*np.exp(-np.arange(n)/(.22*W));q*=g[None,:,None];d=np.exp(-(x-np.arange(x))/90.)*.45*math.sin(math.pi*min(1,k+.1)) if x else np.zeros(0);f[:,:x]*=(1-d)[None,:,None];f[:,x:]=q
+        n=W-x;q=cv2.resize(a,(n,H),interpolation=cv2.INTER_AREA).astype(np.float32);q*=(1-.38*math.sin(math.pi*k)*np.exp(-np.arange(n)/(.22*W)))[None,:,None]
+        if x:f[:,:x]*=(1-np.exp(-(x-np.arange(x))/90.)*.45*math.sin(math.pi*min(1,k+.1)))[None,:,None]
+        f[:,x:]=q
     return f.astype(np.uint8)
-if __name__=='__main__':
-    if sys.argv[1]=='p':
-        cv2.imwrite('/tmp/d30.jpg',np.vstack([cv2.resize(fn(d-.05),(1200,675),interpolation=cv2.INTER_AREA) for fn,d in SC]));sys.exit()
-    o='/home/claude/ep/30/out.mp4';p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','25','-i','-','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',o],stdin=subprocess.PIPE);prev=None
-    for fn,d in SC:
-        n=int(d*25)
-        if prev is not None:
-            b=D.push(fn(0),0,d,.035)
-            for i in range(14):p.stdin.write(turn(prev,b,(i+1)/15).tobytes())
-        for i in range(n):f=D.push(fn(i/25),i/25,d,.035);p.stdin.write(f.tobytes())
-        prev=f
-    p.stdin.close();p.wait()
