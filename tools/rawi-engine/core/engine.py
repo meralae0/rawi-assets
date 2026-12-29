@@ -5,7 +5,8 @@ sys.path[:0]=['.','/home/claude/ep/core']
 import numpy as np,cv2
 from multiprocessing import Pool
 from kit import *
-import cine
+import cine,style as ST_
+cine.S=ST_;cine.txt=ST_.label
 from align import DIA
 import plan as PL
 from plan import P,CHAP,AFTER,EX,SRC
@@ -164,20 +165,17 @@ def frames(sh,only=None):
                 yield ov(g)
     elif kind=='ph':
         for i in RI:yield ov(photo(a[0],i,n,*a[1:]))
-    elif kind=='t':   # (source, ombre 'b'|'c'|'B', textes)
+    elif kind=='t':   # (source, (type, textes…)) : habillage documentaire
         for i,g in enumerate(under(a[0],n)):
             if i not in RI:continue
-            t=i/FPS;g=cine.shade(cine.vbg(g,.62,3) if a[1]=='B' else g.copy(),'c' if a[1]=='B' else a[1])
-            for q in a[2]:q=col(q);T(g,q[0],q[1],q[2],q[3],t,q[4],q[5])
-            if a[0][0]=='a':blit(g,spr('إعادة تمثيل',30,(.86,.87,.9),'Bold',3),140,62,.85)
-            yield ov(cine.grain(g,i))
+            t=i/FPS;g=ST_.grad(g,cine.kit.e(t,0,.5));ST_.KIND[a[1][0]](g,t,d,*a[1][1:]);yield ov(cine.grain(g,i))
     elif kind=='m':
         for i in RI:yield ov(cine.grain(PL.maps(a[0],i/FPS,d,cine),i))
     elif kind=='end':
         l=cv2.imread(RA+'brand/intro/src/logo2x.png');l=cv2.resize(l,(380,int(380*l.shape[0]/l.shape[1])),interpolation=cv2.INTER_AREA);h=l.shape[0];m0=cv2.merge([cv2.GaussianBlur((l.max(2)>20).astype(np.uint8)*255,(0,0),1)]*3)
         for i,g in enumerate(under(a[0],n)):
             if i not in RI:continue
-            t=i/FPS;f=cine.shade(cine.vbg(g,.6,3),'c');m=cv2.convertScaleAbs(m0,alpha=e(t,.1,.6));r=f[120:120+h,770:1150];r[:]=cv2.add(cv2.multiply(l,m,scale=1/255),cv2.multiply(r,255-m,scale=1/255));T(f,'اشتركوا في القناة',120,960,780,t,.5);cine.rule(f,960,870,420,t,.9);T(f,'التحقيقُ القادمُ قريبًا',60,960,940,t,1.2,Y);yield ov(cine.grain(f,i))
+            t=i/FPS;f=cine.shade(cine.vbg(g,.6,3),'c');m=cv2.convertScaleAbs(m0,alpha=e(t,.1,.6));r=f[120:120+h,770:1150];r[:]=cv2.add(cv2.multiply(l,m,scale=1/255),cv2.multiply(r,255-m,scale=1/255));T(f,'اشتركوا في القناة',120,960,770,t,.5);T(f,'التحقيقُ القادمُ قريبًا',60,960,880,t,1.0,ST_.GY);yield ov(cine.grain(f,i))
     elif kind=='X' and a[0]=='IN':
         for i,f in enumerate(rd(INTRO,0,n,'null')):
             if i in RI:yield f
@@ -185,33 +183,55 @@ def frames(sh,only=None):
         num,s,bg=a[1]
         for i,g in enumerate(under(bg,n)):
             if i not in RI:continue
-            t=i/FPS;f=cine.shade(cine.vbg(g,.5,5),'c');k=min(1,(d-t)/.25)
-            T(f,f'الفصل {num}',54,960,385,t,.05,Y);T(f,s,140,960,520,t,.12);cine.rule(f,960,640,520,t,.2);f=cine.grain(f,i);yield cv2.convertScaleAbs(f,alpha=k) if k<1 else f
+            yield cine.grain(ST_.chapter(g,i/FPS,d,num,s),i)
     elif kind=='X':
         E=EX[a[0]];v=E['v']
         for i,g in enumerate(under(v,n,snap=False)):
             if i not in RI:continue
             t=i/FPS;g=g if g.flags.writeable else g.copy()
-            blit(g,spr('تسجيلٌ أصلي',40,Y,'ExtraBold',4),230,70)
-            if E.get('lab') and t<4.5:blit(g,spr(E['lab'],46,WH,'ExtraBold',4),960,70)
+            g=ST_.grad(g);ST_.bar(g,ST_.RX+22,ST_.BY-60,ST_.BY+62,t);ST_.right(g,'تسجيل أصليّ  ·  '+E.get('lab',''),'P500',34,ST_.RX,ST_.BY-34,t,.1,ST_.GY)
             if E.get('hide'):x,y,w,h=E['hide'];r=g[y:y+h,x:x+w];r[:]=cv2.GaussianBlur(r,(0,0),18)
             for p,q,s in E['sub']:
-                if p<=t<q:blit(g,spr(s,66,WH,'ExtraBold',6),960,985)
+                if p<=t<q:ST_.right(g,s,'N400',62,ST_.RX,ST_.BY+44,t,p+.05)
             yield ov(g)
     else:raise Exception(kind)
-SH=shots();_src=open(os.path.dirname(os.path.abspath(__file__))+'/engine.py').read().split('#--FIN--')[0]
+SH=shots()
+def trans(k):
+    '''fondu enchaîné court avant un repère de temps ; traversée floue vers une carte ; coupe franche sinon'''
+    if k<1 or SH[k][1]-SH[k][0]<1.3 or SH[k-1][2]=='X' or SH[k][2]=='X':return None
+    if SH[k][2]=='t' and SH[k][3][1][0] in('stamp','quote') and SH[k-1][2]!='m':return 'fondu'
+    if SH[k][2]=='m' and SH[k-1][2] in('r','t'):return 'zoom'
+def last(k):
+    s=SH[k];n=max(1,round(s[1]*FPS)-round(s[0]*FPS));f=None
+    for f in frames(s,{n-1}):pass
+    return f
+def mixed(k):
+    m=trans(k)
+    if not m:yield from frames(SH[k]);return
+    A=last(k-1).copy();N=14 if m=='fondu' else 12
+    for i,f in enumerate(frames(SH[k])):
+        if i>=N:yield f;continue
+        u=(i+1)/(N+1);u=u*u*(3-2*u)
+        if m=='fondu':yield cv2.addWeighted(zoom(A,1+.012*u),1-u,f,u,0)
+        else:
+            a=cv2.resize(zoom(A,1+.55*u),(480,270),interpolation=cv2.INTER_AREA);z=np.zeros((270,480,3),np.float32)
+            for q in range(7):z+=zoom(a,1+.05*q*u*2)
+            a=cv2.resize((z/7).astype(np.uint8),(W,H)) if u>.12 else zoom(A,1+.55*u);yield cv2.addWeighted(a,1-u,zoom(f,1.10-.10*u),u,0)
+_src=open(os.path.dirname(os.path.abspath(__file__))+'/engine.py').read().split('#--FIN--')[0]
 def key(k):
+    return hashlib.md5((key0(k)+(trans(k)+key0(k-1) if trans(k) else '')).encode()).hexdigest()[:12]
+def key0(k):
     s=SH[k];q=s[3];ex=repr(EX.get(q[0])) if s[2]=='X' else '';mp=open('plan.py').read().split('def maps')[-1] if s[2]=='m' else ''
     c=[x[0] for x in [s[3][0] if isinstance(s[3][0],tuple) else ('',)]]
     fx=''
     if s[2] in('r','t') and (s[2]=='r' or q[0][0]=='r'):
         z=q if s[2]=='r' else q[0][1:];fn=SRC[z[0]][0];fx=repr(fit(VD+fn if '/' not in fn else fn,z[1],s[1]-s[0]))+repr(SRC[z[0]][1:])
-    return hashlib.md5((fx+repr([round(s[1]*FPS)-round(s[0]*FPS),s[2],q])+ex+mp+repr(SRC)[:0]+open(os.path.dirname(os.path.abspath(__file__))+'/cine.py').read()+_src).encode()).hexdigest()[:12]
+    return hashlib.md5((fx+repr([round(s[1]*FPS)-round(s[0]*FPS),s[2],q])+ex+mp+repr(SRC)[:0]+open(os.path.dirname(os.path.abspath(__file__))+'/cine.py').read()+open(ST_.__file__).read()+_src).encode()).hexdigest()[:12]
 def render(k):
     o=f'seg/{key(k)}.mp4'
     if os.path.exists(o):return o
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-g','60','-threads','1',o+f'.{k}.t.mp4'],stdin=subprocess.PIPE)
-    for f in frames(SH[k]):p.stdin.write(np.ascontiguousarray(f).tobytes())
+    for f in mixed(k):p.stdin.write(np.ascontiguousarray(f).tobytes())
     p.stdin.close();p.wait();os.rename(o+f'.{k}.t.mp4',o);return o
 def thumb(k):
     global PREV
@@ -240,10 +260,13 @@ def audio():
         elif k=='chap':put(pcm(RA+'sfx/page_turn_ms.wav',ch=2),t+.05,.55)
         else:
             E=EX[k];f,a=E['a'];put(pcm(VD+f,a,d-.05,AF if E.get('phone') else AF2),t,.95,.05,.12)
-    env=pcm(RA+'sfx/envelope_slide.wav',ch=2)
-    for q in P:
-        if q[3]=='t' and any(re.search(r'\d',x[0]) for x in q[4+2]):
-            o=min(x[4] for x in q[6] if re.search(r'\d',x[0]));put(env,cue(*q[:3])+o,.4)
+    if getattr(PL,'AMB',0):   # ambiance vent (bruit filtré), coupée net aux silences
+        from scipy.signal import butter,sosfilt
+        rg=np.random.default_rng(4);N=len(M);w=rg.normal(0,1,N).astype(np.float32);tt=np.arange(N)/SR;lo=sosfilt(butter(2,[70,420],'band',fs=SR,output='sos'),w);hi=sosfilt(butter(2,[500,1500],'band',fs=SR,output='sos'),w)
+        g=.6+.4*np.sin(tt*.55)*np.sin(tt*.21+1);w=(lo*1.0*g+hi*.35*g**3);w=w/np.sqrt((w**2).mean())*10**(-37/20)
+        for a_,b_ in PL.AMB:
+            t0,t1=cue(*a_),cue(*b_);x=w[int(t0*SR):int(t1*SR),None].repeat(2,1).astype(np.float32);put(x,t0,1,min(1.5,(t1-t0)/3),.03)
+    for c_,g_ in getattr(PL,'HIT',[]):put(pcm(RA+'sfx/impact_thud.wav',ch=2),cue(*c_),g_)
     M=M[:int(TOT*SR)];M.tofile('mix.f32')
     subprocess.run(f"ffmpeg -v error -y -f f32le -ar {SR} -ac 2 -i mix.f32 -af 'acompressor=threshold=-20dB:ratio=2.2:attack=8:release=160,loudnorm=I=-14:TP=-1.5:LRA=8,alimiter=limit=0.87:level=false,aresample=48000' -ar 48000 mix.wav",shell=True)
     r=subprocess.run('ffmpeg -hide_banner -i mix.wav -af ebur128=peak=true,silencedetect=n=-50dB:d=1.3 -f null -',shell=True,capture_output=True,text=True).stderr;print(re.findall(r'I:\s+(\S+) LUFS',r)[-1],re.findall(r'Peak:\s+(\S+)',r)[-1],[l.split('] ')[-1] for l in r.split('\n') if 'silence_end' in l])
