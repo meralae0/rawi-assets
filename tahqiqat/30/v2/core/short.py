@@ -27,6 +27,16 @@ def vreal(src,ss,cr,n,fx=None,z=.05,snap=True):
     for i,h in enumerate(rd(f,ss,n,vf,VW,VH)):
         yield zoom(cv2.convertScaleAbs(h,alpha=1.06,beta=-4),1+z*i/max(1,n))
 ST=g.ST_
+import style_carnet as MC
+def vimg(p,n,fx=None):
+    """image IA (kind 'a') en vertical : recadrage + travelling lent"""
+    im=cv2.imread(p if '/' in p else f'ai/{p}.jpg');h,w=im.shape[:2];fx=.5 if fx is None else fx;im=cv2.resize(im,(int(w*2050/h),2050),interpolation=cv2.INTER_LANCZOS4);W2=im.shape[1]
+    for i in range(n):
+        u=i/max(1,n);k=1-.05*u;ch=2050*k;cw=ch*9/16;x=max(0,min(W2-cw,fx*W2-cw/2+(u-.5)*70));y=(2050-ch)/2
+        M=np.float32([[VW/cw,0,-x*VW/cw],[0,VH/ch,-y*VH/ch]]);f=cv2.warpAffine(im,M,(VW,VH),flags=cv2.INTER_LINEAR);blit(f,spr('إعادة تمثيل',34,(.86,.87,.9),'Bold',3),130,80,.85);yield f
+def vsrc(p,N,fx):
+    if p[0]=='a':return vimg(p[1],N,fx)
+    return vreal(p[1],p[2],p[3] if len(p)>3 else None,N,fx)
 import style as B0
 class vert:   # les fonctions de style travaillent sur un cadre 1080x1920
     def __enter__(q):
@@ -86,9 +96,10 @@ def vs(q):
             if i-off>=n:break
             yield f,(round(a*FPS)+i-off)/FPS
     if kind=='r':gen=vreal(p[0],p[1],p[2] if len(p)>2 else None,N,fx)
-    elif kind=='t' and p[0][0]=='r':
+    elif kind=='a':gen=vimg(p[0],N,fx)
+    elif kind=='t' and p[0][0] in 'ra':
         def gt():
-            for i,f in enumerate(vreal(p[0][1],p[0][2],p[0][3] if len(p[0])>3 else None,N,fx)):
+            for i,f in enumerate(vsrc(p[0],N,fx)):
                 t=i/FPS;ty=p[1][0]
                 if a+(i-off)/FPS-T0>2.85 and ty!='quote':
                     f=f.copy() if not f.flags.writeable else f
@@ -110,8 +121,8 @@ def vs(q):
     else:             # carte : cadre 16:9 recadré
         def gm():
             for h in frames_raw(s):
-                if hasattr(ST,'page'):
-                    if 'pv' not in _rw:_rw['pv']=cv2.convertScaleAbs(cv2.resize(ST.page()[:,300:907],(VW,VH),interpolation=cv2.INTER_CUBIC),alpha=.96)
+                if 1:
+                    if 'pv' not in _rw:_rw['pv']=cv2.convertScaleAbs(cv2.resize(MC.page()[:,300:907],(VW,VH),interpolation=cv2.INTER_CUBIC),alpha=.96)
                     b=_rw['pv'].copy();c=cv2.resize(h[:,300:1780],(1080,788),interpolation=cv2.INTER_AREA).astype(np.float32);m=np.clip(np.minimum(np.arange(788),787-np.arange(788))/60.,0,1)[:,None,None];b[390:1178]=(b[390:1178]*(1-m)+c*m).astype(np.uint8);yield b;continue
                 b=cv2.resize(h[:,656:1264],(VW,VH));b=cv2.convertScaleAbs(cv2.GaussianBlur(cv2.resize(b,(270,480)),(0,0),9),alpha=.5);b=cv2.resize(b,(VW,VH));c=cv2.resize(h[:,96:1824],(1080,675),interpolation=cv2.INTER_AREA);b[430:1105]=c;yield b
         gen=gm()
